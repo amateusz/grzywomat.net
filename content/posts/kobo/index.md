@@ -1,7 +1,7 @@
 ---
 date: 2026-05-15T15:21:54+02:00
 draft: false
-title: Repairing dead Kobo Libre 2
+title: Repairing Kobo Libre 2
 weight: 10
 summary: Do all Kobo e-book readers have microSD card inside ??
 description: Steps to revive a Kobo e-book reader which fails to boot
