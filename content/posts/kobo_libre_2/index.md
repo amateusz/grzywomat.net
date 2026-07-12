@@ -40,6 +40,7 @@ I soldered 2.54mm 4 pin connector to the pins in the corner.
 ![Kobo under surgery](pictures/kobo_libre_2_debugging.jpg)
 
 **So what happened is that the SD card failed and is in fail-safe read-only mode, and that prevents the device from booting** (detailed logs [further below](#boot-logs))
+
 ```
 ...
 Buffer I/O error on dev mmcblk0p1, logical block 369, lost async page write
@@ -97,7 +98,9 @@ Partition your new, empty SD card according to above table, extract the recovery
 
 ---
 
-## Boot Logs (🥾🪵)
+## Boot Logs
+
+🥾🪵
 
 <details>
 <summary>(reveal logs) <h3>Booting, SD card with (write) problems</h3></summary>
