@@ -1,7 +1,7 @@
 ---
 date: 2026-06-25T13:13:44+02:00
 draft: false
-title: Repariing Kobo Clara HD e-book reader
+title: Repairing Kobo Clara HD e-book reader
 weight: 10
 summary: "Seems like indeed all Kobo e-book readers have microSD card inside"
 description: "Trying to repair Kobo Clara HD e-ink reader"
@@ -117,9 +117,11 @@ I decided to update the serial number block already on the SD card. This is an i
 
 <div style="width: min(850px, 100%); margin: 0 auto">
 Glossary:
-`seek`/`skip` uses 512, since 0x200 = 512
-`N249011111111` is the example serial number for the example:
-`/dev/mmcblk0` is the block device (SD card)
+<ul>
+  <li>`seek`/`skip` uses 512, since 0x200 = 512</li>
+  <li>`N249011111111` is the example serial number</li>
+  <li>`/dev/mmcblk0` is the block device (SD card)</li>
+</ul>
 
 To read the serial number from the block device:
 ```
@@ -127,7 +129,7 @@ sudo dd if=/dev/mmcblk0 ibs=1 count=16 skip=512 iflag=count_bytes | hexdump -C
 00000000  53 4e 2d 4e 32 34 39 30  31 31 31 31 31 31 31 31  |SN-N249011111111|
 ```
 
-To write the serial number from the block device:
+To write the serial number to the block device:
 ```
 echo "SN-N249011111111" | sudo dd of=/dev/mmcblk0 bs=1 count=16 seek=512
 ```
