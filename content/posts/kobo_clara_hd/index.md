@@ -7,7 +7,7 @@ summary: "Seems like indeed all Kobo e-book readers have microSD card inside"
 description: "Trying to repair Kobo Clara HD e-ink reader"
 ---
 
-# This time I have..
+## This time I have..
 Another Kobo e-ink reader!
 This time someone discarded a **Kobo Clara HD**, an monochrome e-ink e-book reader from Kobo, Rakuten.
 A friend found it on the street and gave it me, knowing my previous efforts[link].
@@ -16,7 +16,7 @@ It looks all-right on the outside, except for the missing power button. The micr
 
 ![bottom view of the Kobo Clara HD, missing power button](pictures/kobo_clara_hd_damaged_bottom.JPEG)
 
-## Diagnosis
+### Diagnosis
 Connecting to a computer yields what we've already seen (before)[link]: nothing happens on the computer (`dmesg -w`) but the device blinks a white LED every second.
 
 Time to open it up and check the SD card.. if there is one inside as well!
@@ -31,7 +31,7 @@ Makes me think that "yes". :)
 
 
 
-### internal SD card
+#### internal SD card
 
 This time there is a battery connector, how useful. Remembering from the previous repair, that you need to power-cycle the device to re-read the SD card.
 
@@ -81,15 +81,15 @@ Time to find the image of the system.. Or maybe I can try booting this Kobo with
 
 ---
 
-# Restoring an system image
+## Restoring an system image
 It turns out that there is a whole lively forum active in the field of Kobo e-readers. All my previous effort was just rediscovering a wheel!
 
-## Forum post with an Kobo situation overview
+### Forum post with an Kobo situation overview
 [This (sources 2.)](#sources) is the thread, where people seem to get their images. I'm happy to share my downloaded clara Rev A/B image upon request!
 
 Surprisingly, the 2nd message (de facto instruction) does not mention that you need to set the serial number onto the SD card, so I include it in the post later below.
 
-## Back to the Clara HD from the street
+### Back to the Clara HD from the street
 I grabbed a decent microSD card and restored the image I got from the forums.
 This is the partition layout now:
 
@@ -109,7 +109,7 @@ Device         Boot   Start      End  Sectors  Size Id Type             | Mounts
 
 I decided to keep the user storage (books) FAT paritition as is, to make backups easier and have less GiBs to think about >.<
 
-### Write your serial number
+#### Write your serial number
 The serial number is on the enclosure, laser etched in barely visible font.
 For Clara HD it starts with `N219`.
 
@@ -137,7 +137,7 @@ echo "SN-N249011111111" | sudo dd of=/dev/mmcblk0 bs=1 count=16 seek=512
 
 I don't honestly know why is that needed. I assume it's necessary for a Kobo Account to work. But I didn't verify that, because I configured **_my new working Kobo_** to be account-free, side-loadable device. Btw, you can go a step further and install an alternative reader app or even a [different OS](https://wiki.postmarketos.org/wiki/Kobo_Clara_HD_(kobo-clara)).
 
-# Verdict
+## Verdict
 The repair was successful, but this is not a surprise to me anymore. There is documented, lively community hacking/repairing these devices since at least 2018. This was not clear to me when initially Googing! It was the [Reddit post (1.)](#sources) that pointed me in the right direction.
 
 <div style="text-align: center;">
@@ -147,7 +147,7 @@ The repair was successful, but this is not a surprise to me anymore. There is do
 <br>
 
 ---
-## Sources
+### Sources
 1. https://www.reddit.com/r/kobo/comments/1azgmkh/got_this_kobo_clara_hd_to_work_by_restoring_a/
 2. https://www.mobileread.com/forums/showthread.php?t=355778
 3. https://yingtongli.me/blog/2018/07/30/kobo-rego.html
