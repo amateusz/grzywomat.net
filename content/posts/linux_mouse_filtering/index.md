@@ -17,16 +17,20 @@ The mouse sprints away on its own across the screen and the cursor cannot be con
 
 **Execution:** Disabling the pointing stick was my first solution and it worked for a year or so, until an update broke `xinput`. Initially a simple script with `xinput disable 6` run by `.bashrc` was enough.
 
-But with the update braking that I decided to fix it with more nuance: in the photo you can see that there are following mouse-like devices (from the top)
+But with an Ubuntu 22 or 24 the Wayland subsystem broke it and I decided to fix it differently now.
+
+---
+
+In the photo you can see that there are following mouse-like devices (from the top)
 
 1. nub stick (without its blue cap)
 2. mouse buttons
 3. touchpad (with with it's virtual buttons)
 4. fingerprint reader
 
-![](pictures/laptop_mouse_inputs.JPG)
+![toshiba laptop input devices](pictures/laptop_mouse_inputs.JPG)
 
-It turns out that disabling the erratic pointing stick (1.) disables also the mouse buttons (2.) and I took it upon myself to fix that.
+It turns out that disabling the erratic pointing stick (1.) disables also the mouse buttons (2.) and I took it upon myself to preserve buttons while disabling the stick only.
 
 ## Filter out offending signals
 
@@ -57,15 +61,17 @@ B: REL=3
 
 ...
 ```
-Sysfs path directs us to the node that has all the info.
+`Sysfs` path directs us to the node that has all the info.
 (`Sysfs` path is incomplete, you need to preceed it with `/sys`)
 
-For example
-`$ cat /sys/devices/platform/i8042/serio1/serio2/input/input103`
-`TPPS/2 IBM TrackPoint`
+For example:
+```
+$ cat /sys/devices/platform/i8042/serio1/serio2/input/input103`:
+TPPS/2 IBM TrackPoint
+```
 
 Here, `eventX` is important for us. 
-`$ cat event19/uevent`
+`$ cat /sys/devices/platform/i8042/serio1/serio2/input/input103/event19/uevent`
 
 ```
 MAJOR=13
@@ -75,7 +81,7 @@ DEVNAME=input/event19
 
 The last line, `DEVNAME` tells that the kernel emits events for the OS at `/dev/input/event19`
 
-You can confirm with many tools what events are flying around. Let's use `evtest` from `evtest` package in ARCH:
+You can confirm with many tools what events are flying around. Let's use `evtest` from `evtest` package in Arch:
 
 ```
 # evtest /dev/input/event19
@@ -118,6 +124,7 @@ In the case of erratic cursor movements what I want to do is **filter out all re
 I wrote a script in Python which depends on a global `python(3)-evdev` being installed.
 
 `mouse_alps_stick_filter_out_movement.py`
+<br>
 ```
 import sys
 import asyncio
@@ -154,18 +161,17 @@ async def main(dev):
         
 asyncio.run(main(stick_evdev_InputDevice))
 
-ui.close()
+stick_filtered_device.close()
 ```
 
-As you can see, you can construct UInput object from an InputDevice object in `evdev.uinput.UInput.from_device`. But there is one confusing, undocumented thing: `filtered_types` named argument *NEEDS* to contain `evdev.ecodes.EV_SYN` in the tuple - it will throw OSError otherwise. I find it werid. I learned this by realizing that the default value of this argument is `(evdev.ecodes.EV_SYN, evdev.ecodes.EV_FF)`
+As you can see, you can construct `UInput` object from an `InputDevice` object in `evdev.uinput.UInput.from_device`. But there is one confusing, undocumented thing: `filtered_types` named argument *NEEDS* to contain `evdev.ecodes.EV_SYN` in the tuple - it will throw `OSError` otherwise. I find it werid. I learned this by realizing that the default value of this argument is `(evdev.ecodes.EV_SYN, evdev.ecodes.EV_FF)`
 
-In the script I send the synchronization event after a write, since there are no other synchronization events.
-
+In the script I send the synchronization event after a write, since there are no other synchronization events otherwise.
 
 The the script is installed in the system with a systemd service file:
 
 `alps_mouse_stick_filter.service`
-
+<br>
 ```
 [Unit]
 Description=Alps Point Stick filter to forward only button presses (mouse movement is erratic)
@@ -179,3 +185,8 @@ WantedBy=multi-user.target
 ```
 
 Running this from user's home is arguably not a good idea. I suppose it should somewhere in `/usr/local/` ..?
+
+But now we have a new input device called "AlpsPS/2 ALPS DualPoint Stick Filtered" which can be configured by the DE.
+This way you could create any input device, for example custom mouse. But for custom devices I would actually like to try the kernel driver route. I think python and evdev is elegant enough for virtual derivate devices like in the case above. 
+
+There is a post coming about writing a custom kernel input driver for an old multimedia remote, so stay tuned :)
