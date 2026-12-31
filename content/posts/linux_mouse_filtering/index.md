@@ -186,7 +186,7 @@ WantedBy=multi-user.target
 
 Running this from user's home is arguably not a good idea. I suppose it should somewhere in `/usr/local/` ..?
 
-But now we have a new input device called "AlpsPS/2 ALPS DualPoint Stick Filtered" which can be configured by the DE.
-This way you could create any input device, for example custom mouse. But for custom devices I would actually like to try the kernel driver route. I think python and evdev is elegant enough for virtual derivate devices like in the case above. 
+But now we have a new input device called "AlpsPS/2 ALPS DualPoint Stick Filtered" which can be configured in the DE.
+This way you could create any input device, for example a custom mouse or custom keyboard. But for custom devices I would actually like to try the kernel driver route. I think python and evdev is elegant enough for virtual derivate devices like in this case. 
 
 There is a post coming about writing a custom kernel input driver for an old multimedia remote, so stay tuned :)
